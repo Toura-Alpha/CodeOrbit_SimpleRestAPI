@@ -1,0 +1,23 @@
+[
+  {
+    "id": "note-1",
+    "title": "CodeOrbit Tech Internship Kickoff",
+    "content": "Completed onboarding and reviewed the three full stack internship deliverables: Personal Portfolio, To-Do List App, and Simple REST API.",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "note-2",
+    "title": "Express.js Middleware Checklist",
+    "content": "Remember to enable cors(), register express.json() before route handlers, add a 404 catch-all, and place the global error-handling middleware last.",
+    "createdAt": "2026-12-02T14:30:00.000Z",
+    "updatedAt": "2026-12-02T14:30:00.000Z"
+  },
+  {
+    "id": "note-3",
+    "title": "Postman Verification Plan",
+    "content": "Import postman_collection.json and test GET all notes, GET by ID, POST create note, PUT update note, and DELETE note endpoints.",
+    "createdAt": "2026-12-03T11:15:00.000Z",
+    "updatedAt": "2026-12-03T11:15:00.000Z"
+  }
+]

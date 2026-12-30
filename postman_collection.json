@@ -1,0 +1,141 @@
+{
+  "info": {
+    "_postman_id": "c7b8e140-8b2f-4e92-9f44-6e2b4b1a2026",
+    "name": "CodeOrbit Simple Notes REST API",
+    "description": "Postman v2.1 collection for testing all CRUD endpoints and error responses of CodeOrbit_SimpleRestAPI.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "createdNoteId",
+      "value": "note-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get All Notes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"]
+        },
+        "description": "Retrieves all notes stored in data.json (expects 200 OK)."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Create Note (POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.id) {",
+              "  pm.collectionVariables.set('createdNoteId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn REST API Testing\",\n  \"content\": \"Verify GET, POST, PUT, and DELETE endpoints with Postman.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"]
+        },
+        "description": "Creates a new note and saves its generated ID into the `createdNoteId` collection variable."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Single Note by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes/{{createdNoteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes", "{{createdNoteId}}"]
+        },
+        "description": "Fetches the single note matching `createdNoteId` (expects 200 OK)."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update Note by ID (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn REST API Testing (Updated)\",\n  \"content\": \"Updated content verified through Postman PUT request.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/notes/{{createdNoteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes", "{{createdNoteId}}"]
+        },
+        "description": "Updates the title and content of the note matching `createdNoteId` (expects 200 OK)."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete Note by ID (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes/{{createdNoteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes", "{{createdNoteId}}"]
+        },
+        "description": "Deletes the note matching `createdNoteId` (expects 200 OK)."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Get Non-Existent Note (404 Test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes/non-existent-id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes", "non-existent-id"]
+        },
+        "description": "Verifies that requesting an unknown ID returns 404 Not Found with a JSON error message."
+      },
+      "response": []
+    }
+  ]
+}

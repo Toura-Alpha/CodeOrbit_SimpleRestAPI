@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+# Local SQLite database and environment configuration
+notes.db
+notes.db-* 
+.env
